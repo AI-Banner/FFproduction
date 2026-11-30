@@ -2,6 +2,16 @@
 
 * { box-sizing: border-box; }
 
+#personal-films, #wedding-film, #first-birthday-film, #memory-film {
+  scroll-margin-top: 110px;
+}
+.solution-grid h3 { overflow-wrap: anywhere; word-break: keep-all; }
+@media (min-width: 769px) {
+  .nav { flex-wrap: wrap; gap: 14px 22px; }
+  .nav .hero-topline { position: static; transform: none; margin: 0 auto; }
+  .nav nav { flex-wrap: wrap; }
+}
+
 /* Image portfolio: preserve each original aspect ratio without cropping. */
 .section.section-visuals { max-width: 1320px; min-height: auto; padding-top: 100px; padding-bottom: 48px; scroll-margin-top: 100px; }
 .section-visuals h2 { color: #dcbc58; line-height: 1.2; }
