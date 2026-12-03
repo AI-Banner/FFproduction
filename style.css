@@ -2561,3 +2561,6 @@ footer nav a {
  .section-service .service-list, .project-path-grid { grid-template-columns:1fr; }
  .project-path { padding:22px; }
 }
+
+.section-service .service-card .btn { font-size:.95rem; color:#fff; margin-top:18px; }
+.video-content h1 { word-break:keep-all; overflow-wrap:break-word; }
