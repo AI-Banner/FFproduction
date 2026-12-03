@@ -4,7 +4,7 @@
 
 ## 핵심 포지셔닝
 
-- 주요 업무: AI 영상, AI VFX, 콘텐츠 기획, AX 솔루션, AI 강의
+- 주요 업무: AI 영상, AI VFX, 콘텐츠 기획, AX 솔루션
 - 브랜드명: 에프에프 프로덕션 / FF Production
 - 슬로건: MAKE VALUE VISIBLE
 - 기반 지역: 울산광역시 중구
