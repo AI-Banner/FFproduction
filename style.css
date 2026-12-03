@@ -2526,9 +2526,6 @@ footer nav a {
     transition: none !important;
   }
 
-  .hero-video {
-    display: none;
-  }
 }
 
 /* Keep the contact destination visible without horizontal menu scrolling. */
@@ -2540,3 +2537,6 @@ footer nav a {
   .video-hero { min-height: calc(100svh - 140px); }
   #company, #geo-summary, #service, #approach, #work, #contact, #visuals, #personal-films { scroll-margin-top: 150px; }
 }
+
+.hero-play-toggle { position: absolute; z-index: 4; left: 18px; bottom: 18px; min-height: 44px; padding: 8px 14px; border: 1px solid #dcbc58; border-radius: 24px; color: #fff; background: rgba(13,13,13,.8); font: inherit; cursor: pointer; }
+.hero-play-toggle[hidden] { display: none; }
