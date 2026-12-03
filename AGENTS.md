@@ -25,3 +25,7 @@
 - 정적 검증: `python scripts/validate_site.py`
 - 테스트: 별도 테스트 프레임워크 없음
 - 프로덕션 빌드: 정적 사이트이므로 빌드 단계 없음
+
+## 글꼴 최적화 유지
+
+- 한국어 카피를 수정한 경우 `python scripts/build_site_fonts.py`로 표시용 글꼴 서브셋을 갱신한다(fontTools 필요). 원본 라이선스 `assets/Pretendard-LICENSE.txt`와 수정 글꼴명 FF Site Sans를 유지한다.
