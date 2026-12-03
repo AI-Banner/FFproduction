@@ -4,7 +4,7 @@
 
 ## 공식 페이지
 
-- [회사와 5대 핵심 서비스](https://ffproduction.co.kr/)
+- [회사와 4대 핵심 서비스](https://ffproduction.co.kr/)
 - [AI 영상·VFX 제작 포트폴리오](https://ffproduction.co.kr/portfolio.html)
 - [AI VFX·CG 합성](https://ffproduction.co.kr/#ai-vfx)
 - [결혼식·돌잔치·추억 사진 영상](https://ffproduction.co.kr/#personal-films)
@@ -68,7 +68,7 @@
 - 브랜드 콘텐츠 전략, 콘셉트와 시나리오 기획
 - 기업·기관 AX 솔루션과 생성형 AI 업무 도입
 
-정보 기준일: 2026-11-30
+정보 기준일: 2026-12-04
 
 ## 관련 사례와 상담
 
