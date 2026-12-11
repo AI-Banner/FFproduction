@@ -736,7 +736,7 @@
     </div>
   </div>
 
-  <div id="videoModal" class="video-modal" aria-hidden="true">
+  <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-label="영상 포트폴리오" aria-hidden="true">
     <div class="video-modal-backdrop" data-close-video="true"></div>
     <div class="video-modal-card">
       <button type="button" id="videoModalClose" class="video-modal-close" aria-label="닫기">✕</button>
@@ -752,7 +752,7 @@
     </div>
   </div>
 
-  <div id="privacyModal" class="video-modal" aria-hidden="true">
+  <div id="privacyModal" class="video-modal" role="dialog" aria-modal="true" aria-label="개인정보 수집/이용 동의서" aria-hidden="true">
     <div class="video-modal-backdrop" data-close-privacy="true"></div>
     <div class="video-modal-card privacy-modal-card">
       <button type="button" id="privacyModalClose" class="video-modal-close" aria-label="닫기">✕</button>
@@ -1146,28 +1146,55 @@
     const privacyModalClose = document.getElementById('privacyModalClose');
     const privacyPolicyOpen = document.getElementById('privacyPolicyOpen');
 
+    const modalBackgroundState = new Map();
+    const setModalBackground = (modal) => {
+      for (const element of document.body.children) {
+        if (element === modal || element.matches('script, style')) continue;
+        modalBackgroundState.set(element, element.inert);
+        element.inert = true;
+      }
+    };
+    const restoreModalBackground = () => {
+      modalBackgroundState.forEach((wasInert, element) => { element.inert = wasInert; });
+      modalBackgroundState.clear();
+    };
+
+    let videoModalTrigger = null;
+    let privacyModalTrigger = null;
+
     const closeVideoModal = () => {
       if (!videoModal || !videoModalFrame) return;
+      const wasOpen = videoModal.classList.contains('show');
+      if (!wasOpen) return;
+      restoreModalBackground();
       videoModal.classList.remove('show');
       videoModal.setAttribute('aria-hidden', 'true');
       videoModalFrame.src = '';
       document.body.classList.remove('modal-open');
+      if (wasOpen) videoModalTrigger?.focus({ preventScroll: true });
     };
 
     const openVideoModal = (videoId) => {
       if (!videoModal || !videoModalFrame || !videoId) return;
+      videoModalTrigger = document.activeElement;
       videoModalFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
       videoModal.classList.add('show');
       videoModal.setAttribute('aria-hidden', 'false');
+      setModalBackground(videoModal);
       document.body.classList.add('modal-open');
+      videoModalClose?.focus({ preventScroll: true });
     };
 
     const closePrivacyModal = () => {
       if (!privacyModal) return;
+      const wasOpen = privacyModal.classList.contains('show');
+      if (!wasOpen) return;
+      restoreModalBackground();
       privacyModal.classList.remove('show');
       privacyModal.setAttribute('aria-hidden', 'true');
       if (privacyModalFrame) privacyModalFrame.removeAttribute('src');
       document.body.classList.remove('modal-open');
+      if (wasOpen) privacyModalTrigger?.focus({ preventScroll: true });
     };
 
     document.addEventListener('click', (e) => {
@@ -1205,13 +1232,16 @@
     if (privacyPolicyOpen && privacyModal) {
       privacyPolicyOpen.addEventListener('click', (e) => {
         e.preventDefault();
+        privacyModalTrigger = document.activeElement;
         const privacyDocumentUrl = privacyModalFrame?.dataset.src;
         if (privacyModalFrame && privacyDocumentUrl && !privacyModalFrame.getAttribute('src')) {
           privacyModalFrame.setAttribute('src', privacyDocumentUrl);
         }
         privacyModal.classList.add('show');
         privacyModal.setAttribute('aria-hidden', 'false');
+        setModalBackground(privacyModal);
         document.body.classList.add('modal-open');
+        privacyModalClose?.focus({ preventScroll: true });
       });
     }
 
@@ -1220,6 +1250,20 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      const activeModal = videoModal?.classList.contains('show') ? videoModal
+        : privacyModal?.classList.contains('show') ? privacyModal : null;
+      if (e.key === 'Tab' && activeModal) {
+        const controls = activeModal.querySelectorAll('button, iframe');
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
       if (e.key === 'Escape') {
         closeVideoModal();
         closePrivacyModal();
