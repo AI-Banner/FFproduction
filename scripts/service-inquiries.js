@@ -25,7 +25,10 @@ const inquirySelect = document.querySelector('#contactForm [name="문의서비�
 if (inquirySelect) inquirySelect.addEventListener('change', () => {
   document.getElementById('inquiryReference').value = '';
   document.getElementById('inquiryContext').hidden = true;
-  document.querySelector('#contactForm [name="상세내용"]').placeholder = '프로젝트 목표, 대상, 활용 방식, 희망 일정과 예산 범위를 알려주세요.';
+  const service = Object.values(inquiryServices).find((entry) => entry.value === inquirySelect.value);
+  document.querySelector('#contactForm [name="상세내용"]').placeholder = service
+    ? service.placeholder
+    : '프로젝트 목표, 대상, 활용 방식, 희망 일정과 예산 범위를 알려주세요.';
 });
 chooseInquiry(new URLSearchParams(location.search).get('service'));
 // Only render projects present in the same public availability feed as the main list.
