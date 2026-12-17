@@ -1,5 +1,6 @@
 // Service-specific enquiries preserve anything the visitor has already written.
 const inquiryServices = {
+  filming: { value: 'CG/특수촬영/드론촬영', label: 'CG/특수촬영/드론촬영', placeholder: '촬영 장소와 현장 여건, 필요한 장면, 보유 소스, 일정과 예산 범위를 알려주세요.' },
   business: { value: 'AI 영상', label: '기업 홍보영상', placeholder: '회사·제품 소개, 영상 활용처, 희망 길이, 납기와 예산 범위를 알려주세요.' },
   vfx: { value: 'AI VFX·CG 합성', label: 'VFX·CG 합성', placeholder: '원본 영상 유무, 합성할 장면과 효과, 작업 분량, 납기와 예산 범위를 알려주세요.' }
 };
