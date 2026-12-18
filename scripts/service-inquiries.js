@@ -7,7 +7,7 @@ const inquiryServices = {
 function chooseInquiry(key, reference = '') {
   const service = inquiryServices[key];
   const form = document.getElementById('contactForm');
-  if (!service || !form) return;
+  if (!Object.hasOwn(inquiryServices, key) || !form) return;
   const select = form.querySelector('[name="문의서비스"]');
   select.value = service.value;
   select.closest('label').classList.add('field-filled');
@@ -31,9 +31,25 @@ if (inquirySelect) inquirySelect.addEventListener('change', () => {
     ? service.placeholder
     : '프로젝트 목표, 대상, 활용 방식, 희망 일정과 예산 범위를 알려주세요.';
 });
-chooseInquiry(new URLSearchParams(location.search).get('service'));
+const inquiryParams = new URLSearchParams(location.search);
+const initialService = inquiryParams.get('service');
+chooseInquiry(initialService);
+let pendingWork = inquiryParams.get('work');
+// A slow feed must never override a new selection or a completed enquiry.
+if (inquirySelect) {
+  inquirySelect.addEventListener('change', () => { pendingWork = null; });
+  inquirySelect.form.addEventListener('reset', () => {
+    pendingWork = null;
+    setTimeout(() => inquirySelect.dispatchEvent(new Event('change')), 0);
+  });
+}
 // Only render projects present in the same public availability feed as the main list.
 function renderServiceCases(items) {
+  if (pendingWork && (initialService === 'business' || initialService === 'vfx')) {
+    const work = items.find((entry) => entry && extractYoutubeId(entry.url || '') === pendingWork);
+    pendingWork = null;
+    if (work && typeof work.title === 'string') chooseInquiry(initialService, work.title.trim().slice(0, 200));
+  }
   const groups = { business: ['kbeWfBTMA7Y', 'I_mGd75e0I0'], vfx: ['MuoZ8Gb_tQk'] };
   Object.entries(groups).forEach(([group, ids]) => {
     const host = document.querySelector('[data-case-group="' + group + '"]');

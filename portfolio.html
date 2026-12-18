@@ -40,7 +40,7 @@
   "about": {
     "@id": "https://ffproduction.co.kr/#organization"
   },
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-19",
   "inLanguage": "ko-KR",
   "breadcrumb": {
     "@type": "BreadcrumbList",
@@ -84,7 +84,8 @@
     </div>
 
     <nav aria-label="관련 서비스"><a href="./index.html#service">AI 영상·VFX·CG 합성 서비스</a> · <a href="./index.html#personal-films">웨딩·돌잔치·추억 사진 영상</a> · <a href="./index.html?service=business#contact">기업 홍보영상 문의</a> ·
-      <a href="./index.html?service=vfx#contact">VFX·CG 합성 문의</a>
+      <a href="./index.html?service=vfx#contact">VFX·CG 합성 문의</a> ·
+      <a href="./index.html?service=filming#contact">CG/특수촬영/드론촬영 문의</a>
     </nav>
     <section id="portfolioArchiveList" class="portfolio-archive-list" aria-label="AI 영상 제작 사례" style="display:none">
       <article class="card portfolio-archive-item" data-portfolio-key="yt-nsGBB1gMADM">
@@ -148,6 +149,11 @@
       return match ? match[1] : null;
     };
 
+    const archiveEnquiries = new Map([
+      ['kbeWfBTMA7Y', 'business'], ['I_mGd75e0I0', 'business'],
+      ['ij_SNauhDJU', 'business'], ['nsGBB1gMADM', 'business'], ['xZIH_H3oObs', 'business'],
+      ['MuoZ8Gb_tQk', 'vfx']
+    ]);
     const buildPortfolioArticle = (item) => {
       const videoId = extractYoutubeId(item && item.url);
       if (!videoId) return null;
@@ -195,6 +201,16 @@
       watch.rel = 'noopener noreferrer';
       watch.textContent = 'YouTube에서 영상 보기';
       actions.appendChild(watch);
+      // Only offer a matching enquiry for selected public examples.
+      const service = archiveEnquiries.get(videoId);
+      if (service) {
+        const enquiry = document.createElement('a');
+        enquiry.className = 'portfolio-archive-link';
+        enquiry.href = `./index.html?service=${service}&work=${videoId}#contact`;
+        enquiry.textContent = service === 'vfx' ? '이 분위기로 합성 문의하기' : '이 사례를 참고해 문의하기';
+        enquiry.setAttribute('aria-label', enquiry.textContent + ' · ' + safeTitle);
+        actions.appendChild(enquiry);
+      }
       meta.append(title, description, actions);
       article.append(thumbLink, meta);
       return article;
