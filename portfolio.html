@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="브랜드 필름, 제품 광고, 기업 홍보, 시네마틱 영상과 AI VFX 제작 사례를 확인하세요." />
   <meta name="twitter:image" content="https://ffproduction.co.kr/assets/company/make-value-visible.png" />
   <link rel="stylesheet" href="./assets/pretendard.css?v=20261218" />
-  <link rel="stylesheet" href="./style.css?v=20261218" />
+  <link rel="stylesheet" href="./style.css?v=20261220" />
   <script type="application/ld+json" id="portfolioStructuredData">
 {
   "@context": "https://schema.org",
@@ -88,6 +88,7 @@
       <a href="./index.html?service=filming#contact">CG/특수촬영/드론촬영 문의</a>
     </nav>
     <section id="portfolioArchiveList" class="portfolio-archive-list" aria-label="AI 영상 제작 사례" style="display:none">
+      <template id="archiveExamples">
       <article class="card portfolio-archive-item" data-portfolio-key="yt-nsGBB1gMADM">
         <a href="https://youtu.be/nsGBB1gMADM" target="_blank" rel="noopener noreferrer"><img class="portfolio-archive-thumb" src="https://img.youtube.com/vi/nsGBB1gMADM/maxresdefault.jpg" alt="AI 화장품 미백 앰플 광고 영상" loading="lazy" /></a>
         <div class="portfolio-archive-meta"><h2 class="portfolio-archive-title">화장품, 미백 앰플 광고 영상 (100% AI)</h2><p class="portfolio-archive-desc">미백 앰플의 제품 특성과 뷰티 무드를 AI 비주얼로 표현한 광고 영상입니다.</p><div class="portfolio-archive-actions"><a class="portfolio-archive-link" href="https://youtu.be/nsGBB1gMADM" target="_blank" rel="noopener noreferrer">YouTube에서 영상 보기</a></div></div>
@@ -112,6 +113,7 @@
         <a href="https://youtu.be/I_mGd75e0I0" target="_blank" rel="noopener noreferrer"><img class="portfolio-archive-thumb" src="https://img.youtube.com/vi/I_mGd75e0I0/maxresdefault.jpg" alt="아파트 광고 홍보 AI 영상" loading="lazy" /></a>
         <div class="portfolio-archive-meta"><h2 class="portfolio-archive-title">아파트 광고·홍보 영상 - 리버센트 더 리치먼트 소양</h2><p class="portfolio-archive-desc">주거 공간의 가치와 입지 이미지를 전달하도록 구성한 아파트 광고·홍보 영상입니다.</p><div class="portfolio-archive-actions"><a class="portfolio-archive-link" href="https://youtu.be/I_mGd75e0I0" target="_blank" rel="noopener noreferrer">YouTube에서 영상 보기</a></div></div>
       </article>
+      </template>
     </section>
   </main>
 
@@ -154,16 +156,16 @@
       ['ij_SNauhDJU', 'business'], ['nsGBB1gMADM', 'business'], ['xZIH_H3oObs', 'business'],
       ['MuoZ8Gb_tQk', 'vfx']
     ]);
-    const buildPortfolioArticle = (item) => {
+    // Keep example thumbnails inert until the public feed confirms each video.
+    const archiveExamples = document.getElementById('archiveExamples').content;
+    const buildPortfolioArticle = (item, index) => {
       const videoId = extractYoutubeId(item && item.url);
       if (!videoId) return null;
       const safeTitle = typeof item.title === 'string' && item.title.trim()
         ? item.title.trim().slice(0, 200)
         : '제목 없음';
       const youtubeUrl = `https://youtu.be/${videoId}`;
-      const existingDescription = archiveList
-        ? archiveList.querySelector(`[data-portfolio-key="yt-${videoId}"] .portfolio-archive-desc`)?.textContent.trim()
-        : '';
+      const existingDescription = archiveExamples.querySelector(`[data-portfolio-key="yt-${videoId}"] .portfolio-archive-desc`)?.textContent.trim() || '';
 
       const article = document.createElement('article');
       article.className = 'card portfolio-archive-item';
@@ -176,9 +178,10 @@
 
       const image = document.createElement('img');
       image.className = 'portfolio-archive-thumb';
+      image.loading = index === 0 ? 'eager' : 'lazy';
+      if (index === 0) image.fetchPriority = 'high';
       image.src = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
       image.alt = safeTitle;
-      image.loading = 'lazy';
       image.addEventListener('error', () => {
         image.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
       }, { once: true });

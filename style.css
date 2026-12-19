@@ -1268,6 +1268,7 @@ footer nav a {
   position: sticky;
 }
 .portfolio-archive {
+  min-height: 100vh; /* Reserve space for the public feed before it loads. */
   max-width: 1100px;
   margin: 0 auto;
   padding: 110px 28px 80px;
