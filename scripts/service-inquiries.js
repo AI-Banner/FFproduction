@@ -78,6 +78,7 @@ function renderServiceCases(items) {
       inquiry.dataset.inquiryService = group;
       inquiry.dataset.caseTitle = item.title;
       inquiry.textContent = group === 'vfx' ? '이 분위기로 합성 문의하기' : '이 사례를 참고해 문의하기';
+      inquiry.setAttribute('aria-label', inquiry.textContent + ' · ' + item.title);
       card.append(play, title, inquiry); host.append(card);
     });
     if (!host.childElementCount) {
