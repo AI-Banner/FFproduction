@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="AI 영상·VFX·CG 합성부터 콘텐츠 기획, AX 솔루션까지 비즈니스의 다음 장면을 설계합니다." />
   <meta name="twitter:image" content="https://ffproduction.co.kr/assets/company/make-value-visible.png" />
   <link rel="stylesheet" href="./assets/pretendard.css?v=20261223" />
-  <link rel="stylesheet" href="./style.css?v=20261218" />
+  <link rel="stylesheet" href="./style.css?v=20261224" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -714,8 +714,9 @@
         </label>
 
         <label>
-          <span>상세 내용 <em>*</em> <small class="field-label-en">(Detail)</small></span>
-          <textarea name="상세내용" rows="5" placeholder="프로젝트 목표, 대상, 활용 방식, 희망 일정과 예산 범위를 알려주세요." required></textarea>
+          <span id="detailLabel">상세 내용 <em>*</em> <small class="field-label-en">(Detail)</small></span>
+          <small id="detailHelp">프로젝트 목표, 대상, 활용 방식, 희망 일정과 예산 범위를 알려주세요.</small>
+          <textarea name="상세내용" rows="5" aria-labelledby="detailLabel" aria-describedby="detailHelp" required></textarea>
         </label>
 
         <div class="privacy-consent-row">
@@ -775,7 +776,7 @@
     </div>
   </div>
 
-  <script src="./scripts/service-inquiries.js?v=20261223b"></script>
+  <script src="./scripts/service-inquiries.js?v=20261224"></script>
   <script src="./scripts/visual-slider.js" defer></script>
   <script src="./scripts/hero-video.js" defer></script>
   <script>

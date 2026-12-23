@@ -1,8 +1,8 @@
 // Service-specific enquiries preserve anything the visitor has already written.
 const inquiryServices = {
-  filming: { value: 'CG/특수촬영/드론촬영', label: 'CG/특수촬영/드론촬영', placeholder: '촬영 장소와 현장 여건, 필요한 장면, 보유 소스, 일정과 예산 범위를 알려주세요.' },
-  business: { value: 'AI 영상', label: '기업 홍보영상', placeholder: '예) 다음 달 전시회에서 반복 재생할 30초 제품 영상이 필요합니다. 제품 사진이 있습니다.' },
-  vfx: { value: 'AI VFX·CG 합성', label: 'VFX·CG 합성', placeholder: '원본 영상 유무, 합성할 장면과 효과, 작업 분량, 납기와 예산 범위를 알려주세요.' }
+  filming: { value: 'CG/특수촬영/드론촬영', label: 'CG/특수촬영/드론촬영', hint: '촬영 장소와 현장 여건, 필요한 장면, 보유 소스, 일정과 예산 범위를 알려주세요.' },
+  business: { value: 'AI 영상', label: '기업 홍보영상', hint: '예) 다음 달 전시회에서 반복 재생할 30초 제품 영상이 필요합니다. 제품 사진이 있습니다.' },
+  vfx: { value: 'AI VFX·CG 합성', label: 'VFX·CG 합성', hint: '원본 영상 유무, 합성할 장면과 효과, 작업 분량, 납기와 예산 범위를 알려주세요.' }
 };
 function chooseInquiry(key, reference = '') {
   const service = inquiryServices[key];
@@ -12,7 +12,6 @@ function chooseInquiry(key, reference = '') {
   select.value = service.value;
   select.closest('label').classList.add('field-filled');
   select.dispatchEvent(new Event('change', { bubbles: true }));
-  form.querySelector('[name="상세내용"]').placeholder = service.placeholder;
   document.getElementById('inquiryReference').value = reference;
   const context = document.getElementById('inquiryContext');
   context.textContent = service.label + ' 상담' + (reference ? ' · 참고 작품: ' + reference : '') + ' — 아래에 프로젝트 내용을 남겨주세요.';
@@ -23,13 +22,13 @@ document.addEventListener('click', (event) => {
   if (link) chooseInquiry(link.dataset.inquiryService, link.dataset.caseTitle || '');
 });
 const inquirySelect = document.querySelector('#contactForm [name="문의서비스"]');
+const detailHelp = document.getElementById('detailHelp');
+const defaultHelp = detailHelp.textContent;
 if (inquirySelect) inquirySelect.addEventListener('change', () => {
   document.getElementById('inquiryReference').value = '';
   document.getElementById('inquiryContext').hidden = true;
   const service = Object.values(inquiryServices).find((entry) => entry.value === inquirySelect.value);
-  document.querySelector('#contactForm [name="상세내용"]').placeholder = service
-    ? service.placeholder
-    : '프로젝트 목표, 대상, 활용 방식, 희망 일정과 예산 범위를 알려주세요.';
+  detailHelp.textContent = service?.hint ?? defaultHelp;
 });
 const inquiryParams = new URLSearchParams(location.search);
 const initialService = inquiryParams.get('service');
