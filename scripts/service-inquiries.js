@@ -1,7 +1,7 @@
 // Service-specific enquiries preserve anything the visitor has already written.
 const inquiryServices = {
   filming: { value: 'CG/특수촬영/드론촬영', label: 'CG/특수촬영/드론촬영', placeholder: '촬영 장소와 현장 여건, 필요한 장면, 보유 소스, 일정과 예산 범위를 알려주세요.' },
-  business: { value: 'AI 영상', label: '기업 홍보영상', placeholder: '회사·제품 소개, 영상 활용처, 희망 길이, 납기와 예산 범위를 알려주세요.' },
+  business: { value: 'AI 영상', label: '기업 홍보영상', placeholder: '예) 다음 달 전시회에서 반복 재생할 30초 제품 영상이 필요합니다. 제품 사진이 있습니다.' },
   vfx: { value: 'AI VFX·CG 합성', label: 'VFX·CG 합성', placeholder: '원본 영상 유무, 합성할 장면과 효과, 작업 분량, 납기와 예산 범위를 알려주세요.' }
 };
 function chooseInquiry(key, reference = '') {
@@ -50,6 +50,11 @@ function renderServiceCases(items) {
     pendingWork = null;
     if (work && typeof work.title === 'string') chooseInquiry(initialService, work.title.trim().slice(0, 200));
   }
+  const viewingGuides = {
+    kbeWfBTMA7Y: '기업·기술 소개 | 처음 만나는 고객에게 어떤 기술을 먼저 보여줄지 생각하며 살펴보세요.',
+    I_mGd75e0I0: '공간·브랜드 광고 | 건물의 첫인상과 공간의 분위기를 어떤 순서로 보여줄지 참고하세요.',
+    MuoZ8Gb_tQk: '합성 장면 기획 | 원하는 빛과 색감이 보이는 재생 시점을 알려주시면 원본 영상에 맞춰 작업 범위를 제안합니다.'
+  };
   const groups = { business: ['kbeWfBTMA7Y', 'I_mGd75e0I0'], vfx: ['MuoZ8Gb_tQk'] };
   Object.entries(groups).forEach(([group, ids]) => {
     const host = document.querySelector('[data-case-group="' + group + '"]');
@@ -72,14 +77,18 @@ function renderServiceCases(items) {
       img.width = 480; img.height = 360;
       play.append(img);
       const title = document.createElement('p');
-      title.textContent = (group === 'vfx' ? '장면 표현 참고 · ' : '') + item.title;
+      const heading = document.createElement('strong');
+      heading.textContent = (group === 'vfx' ? '장면 표현 참고 · ' : '') + item.title;
       const inquiry = document.createElement('a');
       inquiry.href = '#contact'; inquiry.className = 'btn';
       inquiry.dataset.inquiryService = group;
       inquiry.dataset.caseTitle = item.title;
       inquiry.textContent = group === 'vfx' ? '이 분위기로 합성 문의하기' : '이 사례를 참고해 문의하기';
       inquiry.setAttribute('aria-label', inquiry.textContent + ' · ' + item.title);
-      card.append(play, title, inquiry); host.append(card);
+      title.append(heading);
+      if (viewingGuides[id]) title.append(document.createElement('br'), viewingGuides[id]);
+      card.append(play, title, inquiry);
+      host.append(card);
     });
     if (!host.childElementCount) {
       const note = document.createElement('p');
