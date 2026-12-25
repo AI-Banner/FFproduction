@@ -168,6 +168,12 @@
       ['7ZWcnWMFdRM', 'business'], ['pDyvNhnceKU', 'business'], ['TIftJcle19Y', 'business'],
       ['MuoZ8Gb_tQk', 'vfx']
     ]);
+    // Show planning prompts only for matching entries in the public feed.
+    const archivePrompts = new Map([
+      ['7ZWcnWMFdRM', '브랜드 광고를 기획 중이라면 첫 장면에 주목해 보세요. 고객이 마지막까지 기억할 한 문장은 무엇인가요?'],
+      ['pDyvNhnceKU', '공모전 출품작입니다. 캠페인 영상을 본 고객이 어떤 행동을 하면 좋을지 한 가지 정해 보세요.'],
+      ['TIftJcle19Y', '바이럴 광고를 기획 중이라면 동료와 공유하고 싶은 장면이 있나요? 상담 시 그 장면의 재생 시점을 알려주세요.']
+    ]);
     // Keep example thumbnails inert until the public feed confirms each video.
     const archiveExamples = document.getElementById('archiveExamples').content;
     const buildPortfolioArticle = (item, index) => {
@@ -206,7 +212,8 @@
       title.textContent = safeTitle;
       const description = document.createElement('p');
       description.className = 'portfolio-archive-desc';
-      description.textContent = existingDescription || `${safeTitle} 제작 사례입니다. FF Production의 AI 영상 포트폴리오에서 확인할 수 있습니다.`;
+      description.textContent = existingDescription || archivePrompts.get(videoId) || '';
+      description.hidden = !description.textContent;
       const actions = document.createElement('div');
       actions.className = 'portfolio-archive-actions';
       const watch = document.createElement('a');
