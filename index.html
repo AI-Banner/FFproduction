@@ -825,6 +825,21 @@
         fileInputForName.addEventListener('change', updateFileNameIndicator);
       }
 
+      const phoneParts = ['phone1', 'phone2', 'phone3'].map(id => contactForm.querySelector('#' + id));
+      if (phoneParts.every(Boolean)) {
+        phoneParts[0].addEventListener('paste', (event) => {
+          const text = event.clipboardData?.getData('text/plain')?.trim();
+          const number = text?.match(/^(02|0(?:1[016789]|3[1-3]|4[1-4]|5[1-5]|6[1-4]|70)|050[0-9])[- .]?([0-9]{3,4})[- .]?([0-9]{4})$/);
+          if (!number) return;
+
+          event.preventDefault();
+          phoneParts.forEach((part, i) => {
+            part.value = number[i + 1];
+            part.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+        });
+      }
+
       let submitLocked = false;
 
       contactForm.addEventListener('submit', async (e) => {
