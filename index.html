@@ -719,6 +719,19 @@
           <textarea name="상세내용" rows="5" aria-labelledby="detailLabel" aria-describedby="detailHelp" required></textarea>
         </label>
 
+        <label>
+          <span>어디서 저희를 알게 되셨나요? <small>(선택)</small></span>
+          <select name="알게된경로">
+            <option value="">선택하지 않아도 문의할 수 있어요</option>
+            <option>네이버 지도·플레이스</option>
+            <option>네이버 검색</option>
+            <option>구글 검색</option>
+            <option>유튜브·SNS</option>
+            <option>지인·거래처 소개</option>
+            <option>기타</option>
+          </select>
+        </label>
+
         <div class="privacy-consent-row">
           <label class="privacy-consent" for="privacyConsent">
             <input type="checkbox" id="privacyConsent" required aria-describedby="privacyHelp" />
@@ -901,6 +914,7 @@
         const companyName = (contactForm.querySelector('input[name="기업명_담당자성함"]')?.value || '').trim();
         const serviceValue = (contactForm.querySelector('select[name="문의서비스"]')?.value || '').trim();
         const emailValue = (contactForm.querySelector('input[name="이메일"]')?.value || '').trim();
+        const source = contactForm.elements.namedItem('알게된경로').value;
         const detailValue = (contactForm.querySelector('textarea[name="상세내용"]')?.value || '').trim();
 
         const phone1 = (contactForm.querySelector('#phone1')?.value || '').trim();
@@ -920,6 +934,7 @@
           fsMessage.value = [
             `[문의 서비스] ${serviceValue || '-'}`,
             `[참고 작품] ${document.getElementById('inquiryReference')?.value || '-'}`,
+            ...(source ? [`[알게 된 경로] ${source}`] : []),
             `[기업명/담당자] ${companyName || '-'}`,
             `[연락처] ${[phone1, phone2, phone3].filter(Boolean).join('-') || '-'}`,
             `[이메일] ${emailValue || '-'}`,
