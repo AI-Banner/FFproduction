@@ -1,7 +1,7 @@
 // Service-specific enquiries preserve anything the visitor has already written.
 const inquiryServices = {
   filming: { value: 'CG/특수촬영/드론촬영', label: 'CG/특수촬영/드론촬영', hint: '촬영 장소와 현장 여건, 필요한 장면, 보유 소스, 일정과 예산 범위를 알려주세요.' },
-  business: { value: 'AI 영상', label: '기업 홍보영상', hint: '예) 다음 달 전시회에서 반복 재생할 30초 제품 영상이 필요합니다. 제품 사진이 있습니다.' },
+  business: { value: '기업 홍보영상·제품 광고', label: '기업 홍보영상·제품 광고', hint: '어디에서 누구에게 보여줄 영상인지 알려주세요. 예) 다음 달 전시회에서 반복 재생할 30초 제품 영상이 필요합니다. 제품 사진이 있습니다.' },
   vfx: { value: 'AI VFX·CG 합성', label: 'VFX·CG 합성', hint: '원본 영상이 있다면 바꿀 구간과 그대로 둘 부분을 알려주세요. 예) 12~17초에 제품 색은 유지하고 배경만 흰색으로 바꿔 주세요. 희망 납기와 예산 범위도 함께 적어주세요.' }
 };
 function chooseInquiry(key, reference = '') {
