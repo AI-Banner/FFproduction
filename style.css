@@ -2625,7 +2625,7 @@ footer nav a {
   .video-content h1 { font-size: clamp(25px, 8.25vw, 50px); line-height: 1.23; }
   .video-content h1 br { display: initial; }
   .video-content .hero-summary { font-size: clamp(14px, 3.85vw, 18px); }
-  .video-hero .video-content { padding-bottom: 120px; }
+  .video-hero .video-content { padding-bottom: calc(136px + env(safe-area-inset-bottom)); }
   .video-hero .hero-play-toggle, .video-hero .hero-scroll { bottom: calc(76px + env(safe-area-inset-bottom)); }
   .hero-actions { gap: 10px; margin-top: 24px; }
   .hero-actions a.btn { min-height: 44px; padding: 12px 16px; font-size: 14px; }
@@ -2654,4 +2654,10 @@ footer nav a {
   .quick-contact a:focus-visible { outline: 2px solid white; outline-offset: 1px; }
   body:has(.quick-contact) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   html:has(.quick-contact) { scroll-padding-bottom: 72px; }
+}
+@media (max-width: 768px) and (max-height: 660px) {
+  .video-hero .video-content { padding-top: 14px; }
+  .video-hero .video-kicker { margin-bottom: 10px; }
+  .video-hero h1 { margin-bottom: 12px; }
+  .video-hero .hero-actions { margin-top: 14px; gap: 6px; }
 }
