@@ -2600,3 +2600,58 @@ footer nav a {
 .video-content h1 { word-break:keep-all; overflow-wrap:break-word; }
 
 #filming-services { scroll-margin-top: 150px; }
+
+/* Direct enquiries */
+.contact-heading .contact-subline { margin: 12px auto 20px; max-width: 36em; word-break: keep-all; line-height: 1.5; }
+.talk-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  border-radius: 28px;
+  border: 1px solid #dcbc58;
+  padding: 10px 20px;
+  margin-bottom: 36px;
+  color: #ffda60;
+  font-weight: 750;
+}
+.talk-link:hover, .talk-link:focus-visible { background: #ffda60; color: #111; }
+.contact-form .reply-fields { min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
+.reply-fields legend { padding: 0; font-size: 18px; font-weight: 750; color: #fff; }
+.reply-fields small { color: #ddd; display: block; margin: 6px 0 12px; }
+.contact-form.dark-form .reply-fields label { margin: 12px 0 6px; font-size: 15px; color: #eee; }
+.video-content .hero-summary { line-height: 1.55; letter-spacing: 0; word-break: keep-all; }
+.quick-contact { display: none; }
+@media (max-width: 768px) {
+  .video-content h1 { font-size: clamp(25px, 8.25vw, 50px); line-height: 1.23; }
+  .video-content h1 br { display: initial; }
+  .video-content .hero-summary { font-size: clamp(14px, 3.85vw, 18px); }
+  .video-hero .video-content { padding-bottom: 120px; }
+  .video-hero .hero-play-toggle, .video-hero .hero-scroll { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .hero-actions { gap: 10px; margin-top: 24px; }
+  .hero-actions a.btn { min-height: 44px; padding: 12px 16px; font-size: 14px; }
+  .contact-heading .contact-subline { max-width: 21em; font-size: 16px; }
+  .talk-link { margin-bottom: 12px; }
+  .quick-contact:not([hidden]) {
+    display: grid;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+    background: #111;
+    border-top: 1px solid #444;
+    box-shadow: 0 -5px 22px #0003;
+  }
+  .quick-contact a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 750;
+    color: #fff;
+  }
+  .quick-contact a:last-child { background: #ffda60; color: #111; border-radius: 22px; }
+  .quick-contact a:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+  body:has(.quick-contact) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  html:has(.quick-contact) { scroll-padding-bottom: 72px; }
+}
